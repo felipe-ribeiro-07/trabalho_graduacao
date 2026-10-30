@@ -1,11 +1,12 @@
-export function Home(){
-  return(
+import { HeaderHome } from '../../components/home/header';
+
+export function Home() {
+  return (
     <>
-      <div>
-        <h1>
-          teste
-        </h1>
+      <div className=" ">
+        <HeaderHome />
+       
       </div>
     </>
-  )
+  );
 }

@@ -1,8 +1,78 @@
 @import "tailwindcss";
 
-.plus-jakarta-sans{
-  font-family: "Plus Jakarta Sans", sans-serif;
+@theme {
+  /* ---------- Fontes ---------- */
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+
+  /* ---------- Cor primária (verde) ---------- */
+  --color-primary-50: #f0fdf4;
+  --color-primary-100: #D9FFF8;
+  --color-primary-200: #bbf7d0;
+  --color-primary-300: #86efac;
+  --color-primary-400: #4ade80;
+  --color-primary-500: #22c55e;
+  --color-primary-600: #16a34a;
+  --color-primary-700: #15803d;
+  --color-primary-800: #166534;
+  --color-primary-900: #14532d;
+
+  /* Verde suave usado antes na classe .color */
+  --color-primary-soft: #cff8db;
+
+  /* ---------- Neutras ---------- */
+  --color-ink: #0a0a0a;
+  --color-neutral-muted: #4b5563;
+  --color-neutral-subtle: #9ca3af;
+  --color-neutral-border: #f3f4f6;
+  --color-neutral-surface: #ffffff;
+
+  /* ---------- Semânticas (usam as de cima) ---------- */
+  --color-background: var(--color-neutral-surface);
+  --color-foreground: var(--color-ink);
+  --color-muted: var(--color-neutral-muted);
+  --color-border: var(--color-neutral-border);
+  --color-accent: var(--color-primary-700);
+  --color-accent-hover: var(--color-primary-800);
+  --color-accent-soft: var(--color-primary-50);
+}
+
+/* ---------- Base global ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Classes de fonte (mantidas para não quebrar o que já existe) ---------- */
+.plus-jakarta-sans {
+  font-family: var(--font-sans);
   font-optical-sizing: auto;
   font-weight: 700;
   font-style: normal;
+}
+
+.bricolage-grotesque-teste {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+}
+
+/* ---------- Mantida, agora usando a variável ---------- */
+.color {
+  background-color: var(--color-primary-900);
 }

@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 
 //Rotas//
+const TotaisPorSegmento = require("./src/infrastructure/in/adapters/http/routes/TotaisPorSeguimento")
 const AcampamentoTuristicoRoutes = require('./src/infrastructure/in/adapters/http/routes/AcampamentoTuristico');
 const GuiasTuristicosRoutes = require('./src/infrastructure/in/adapters/http/routes/GuiasTuristico');
 const LocadoraDeVeiculosRoutes = require('./src/infrastructure/in/adapters/http/routes/LocadoraDeVeiculos');
@@ -36,6 +37,7 @@ app.use(express.urlencoded({ extended: true }));
 
 //Rotas separadas por seguimentos
 app.use('/simei-cnaes' , simeiRoutes)
+app.use('/totais' , TotaisPorSegmento)
 app.use('/acampamento-turistico', AcampamentoTuristicoRoutes);
 app.use('/guias-turisticos', GuiasTuristicosRoutes);
 app.use('/locadora-de-veiculos', LocadoraDeVeiculosRoutes);

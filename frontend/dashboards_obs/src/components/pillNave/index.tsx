@@ -8,13 +8,13 @@ export interface NavItem {
 
 interface HeaderProps {
   title?: string;
-  currentPath?: string; 
+  currentPath?: string;
 }
 
-// 1. Separamos o Início dos itens do Cadastur
 const homeItem: NavItem = { label: 'Início', href: '/' };
+const simeiItem: NavItem = { label: 'SIMEI', href: '/simei-cnae' };
 
-const cadasturItems: NavItem[] = [
+export const cadasturItems: NavItem[] = [
   { label: 'Acampamentos', href: '/acampamentos-turisticos' },
   { label: 'Guias', href: '/guias-turisticos' },
   { label: 'Locadora', href: '/locadora-de-veiculos' },
@@ -56,16 +56,13 @@ export function Header({
   return (
     <header className="sticky top-0 z-50 w-full border-b border-gray-100 bg-white/90 backdrop-blur-md transition-all duration-200">
       <div className="w-full px-4 lg:px-8 py-4">
-        
         <div className="flex items-center justify-between">
-          
           {/* AGRUPAMENTO DA ESQUERDA: Título e Menu */}
           <div className="flex items-center gap-8 lg:gap-12">
-            
             {/* Logo / Título */}
             <div className="flex-shrink-0">
-              <a 
-                href="/" 
+              <a
+                href="/"
                 className="text-xl font-bold tracking-tight text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-900 rounded-sm whitespace-nowrap"
               >
                 {title}
@@ -74,7 +71,6 @@ export function Header({
 
             {/* Navegação Desktop */}
             <nav className="hidden md:flex items-center gap-6" aria-label="Navegação principal">
-              
               {/* Link Solto: Início */}
               <a
                 href={homeItem.href}
@@ -89,10 +85,10 @@ export function Header({
 
               {/* DROPDOWN: Cadastur */}
               <div className="relative group">
-                <button 
+                <button
                   className={`flex items-center gap-1 text-sm font-medium tracking-wide transition-colors duration-200 py-2 ${
-                    cadasturItems.some(item => item.href === currentPath) 
-                      ? 'text-green-700 font-bold border-b-2 border-green-700' 
+                    cadasturItems.some((item) => item.href === currentPath)
+                      ? 'text-green-700 font-bold border-b-2 border-green-700'
                       : 'text-gray-600 hover:text-green-700'
                   }`}
                 >
@@ -123,6 +119,18 @@ export function Header({
                   </div>
                 </div>
               </div>
+
+              {/* Link solto: SIMEI */}
+              <a
+                href={simeiItem.href}
+                className={`text-sm font-medium tracking-wide transition-colors duration-200 py-2 ${
+                  currentPath === simeiItem.href
+                    ? 'text-green-700 font-bold border-b-2 border-green-700'
+                    : 'text-gray-600 hover:text-green-700'
+                }`}
+              >
+                {simeiItem.label}
+              </a>
             </nav>
           </div>
 
@@ -149,7 +157,6 @@ export function Header({
       {isMobileMenuOpen && (
         <div className="md:hidden absolute top-[100%] left-0 w-full h-[calc(100vh-4.5rem)] bg-white/95 backdrop-blur-xl border-t border-gray-100 shadow-sm">
           <nav className="flex flex-col px-6 py-6 overflow-y-auto h-full pb-20">
-            
             {/* Início Mobile */}
             <a
               href={homeItem.href}
@@ -185,6 +192,19 @@ export function Header({
                 );
               })}
             </div>
+
+            {/* Divisor */}
+            <div className="w-full h-px bg-gray-200 my-6"></div>
+
+            {/* SIMEI Mobile */}
+            <a
+              href={simeiItem.href}
+              className={`block text-lg font-medium transition-colors duration-200 ${
+                currentPath === simeiItem.href ? 'text-green-700 font-bold' : 'text-gray-700'
+              }`}
+            >
+              {simeiItem.label}
+            </a>
           </nav>
         </div>
       )}

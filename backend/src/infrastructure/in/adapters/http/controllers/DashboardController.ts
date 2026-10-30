@@ -7,6 +7,7 @@ import { CompararAnosUseCase } from '../../../../../application/use-cases/Compar
 import { UltimosCincoAnosUseCase } from '../../../../../application/use-cases/CompararAnosPorUFUseCase';
 import { EvolucaoAnualPorUfUseCase } from '../../../../../application/use-cases/EvolucaoAnualUFUseCase';
 import { AcumuladoMuncipalUseCase } from '../../../../../application/use-cases/AcumuladoMunicipalUSeCase';
+import { ObterTotaisPorSegmento } from '@application/use-cases/TotaisPorSeguimentoAcumulado';
 
 interface DashboardControllerDeps {
   evolucaoAnual: EvolucaoAnualUseCase;
@@ -16,6 +17,7 @@ interface DashboardControllerDeps {
   ultimosCincoAnos: UltimosCincoAnosUseCase;
   evolucaoAnualPorUf: EvolucaoAnualPorUfUseCase;
   acumuladoMuncipal: AcumuladoMuncipalUseCase;
+  totaisPorSeguimento : ObterTotaisPorSegmento;
 }
 
 export class DashboardController {
@@ -26,6 +28,7 @@ export class DashboardController {
   private ultimosCincoAnos: UltimosCincoAnosUseCase;
   private evolucaoAnualPorUf: EvolucaoAnualPorUfUseCase;
   private acumuladoMuncipal: AcumuladoMuncipalUseCase;
+  private totaisPorSeguimento : ObterTotaisPorSegmento;
 
   constructor(deps: DashboardControllerDeps) {
     this.evolucaoAnual = deps.evolucaoAnual;
@@ -35,6 +38,7 @@ export class DashboardController {
     this.ultimosCincoAnos = deps.ultimosCincoAnos;
     this.evolucaoAnualPorUf = deps.evolucaoAnualPorUf;
     this.acumuladoMuncipal = deps.acumuladoMuncipal;
+    this.totaisPorSeguimento = deps.totaisPorSeguimento
   }
 
   async handleEvolucaoAnual(req: Request, res: Response): Promise<Response> {
@@ -147,6 +151,18 @@ export class DashboardController {
       console.error('Erro em handleAcumuladoMuncipal:', error);
       const message = error instanceof Error ? error.message : 'Erro desconhecido';
       return res.status(500).json({ error: message });
+    }
+  }
+
+  async handleTotaisPorSeguimento (req : Request , res: Response) : Promise <Response>{
+    try {
+
+      const resultado = await this.totaisPorSeguimento.execute()
+      return res.status(200).json(resultado)
+
+    } catch (error) {
+      console.log(error)
+      return res.status(500).json({error})
     }
   }
 }

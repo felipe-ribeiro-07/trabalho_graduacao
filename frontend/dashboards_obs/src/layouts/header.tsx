@@ -1,5 +1,6 @@
 import { Outlet, useLocation } from 'react-router-dom';
 import { Header, type NavItem } from '../components/pillNave/index.tsx'; // Ajuste o caminho se necessário
+import { Footer } from '../components/Footer/index.tsx';
 
 export function Layout() {
   // O hook useLocation pega a URL atual (ex: '/guias-turisticos')
@@ -32,6 +33,7 @@ export function Layout() {
         <Outlet />
       </main>
 
+      <Footer/>
     </div>
   );
 }
