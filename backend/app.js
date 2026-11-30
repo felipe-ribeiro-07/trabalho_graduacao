@@ -27,9 +27,14 @@ require('dotenv').config();
 //Config express
 const app = express();
 
+const allowedOrigins = [
+  'http://localhost:5173',
+  process.env.FRONTEND_URL?.replace(/\/$/, ''),
+].filter(Boolean);
+
 app.use(cors({
-  origin: 'http://localhost:5173',
-  credentials: true 
+  origin: allowedOrigins,
+  credentials: true,
 }));
 
 app.use(express.json());
