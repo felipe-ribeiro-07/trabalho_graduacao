@@ -10,10 +10,10 @@ interface ListaCategoriasProps {
 
 export const ListaCategorias = ({ categorias }: ListaCategoriasProps) => {
   const categoriasPadrao: Categoria[] = [
-    { id: 1, titulo: 'Evolução Anual (Estados)', url: '/evolucao' },
-    { id: 2, titulo: 'Ranking Municipal', url: '/ranking-municipios' },
-    { id: 3, titulo: 'Comparativo Regional', url: '/comparativo' },
-    { id: 4, titulo: 'Mapa de Calor', url: '/mapa' },
+    { id: 1, titulo: 'Guias turisticos', url: '/guias-turisticos' },
+    { id: 2, titulo: 'SIMEI', url: '/simei-cnae' },
+    { id: 3, titulo: 'Hospedagem', url: '/meios-hospedagem' },
+    { id: 4, titulo: 'Agencias turisticas', url: '/agencias-de-turismo' },
   ];
 
   const lista = categorias || categoriasPadrao;

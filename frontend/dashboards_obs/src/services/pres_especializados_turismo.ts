@@ -1,3 +1,4 @@
+import type { TotaisRmsPorCidadeParams, TotaisRmsPorCidadeResponse } from '../types/rmsr.ts';
 import { api } from './api.ts';
 
 interface RankingMunicipioParams {
@@ -7,7 +8,9 @@ interface RankingMunicipioParams {
 
 class PrestadoresEspecializadosTurismoSeguimentoService {
   static async EvolucaoAnualAcampamentos(): Promise<any> {
-    const response = await api.get('/prestadores-especializados-seguimento-turistico/evolucao-anual');
+    const response = await api.get(
+      '/prestadores-especializados-seguimento-turistico/evolucao-anual'
+    );
     return response.data;
   }
 
@@ -15,7 +18,9 @@ class PrestadoresEspecializadosTurismoSeguimentoService {
     const params = new URLSearchParams();
     if (ano !== undefined && ano !== '') params.append('ano', String(ano));
 
-    const response = await api.get(`/prestadores-especializados-seguimento-turistico/ranking-uf?${params.toString()}`);
+    const response = await api.get(
+      `/prestadores-especializados-seguimento-turistico/ranking-uf?${params.toString()}`
+    );
     return response.data;
   }
 
@@ -24,13 +29,17 @@ class PrestadoresEspecializadosTurismoSeguimentoService {
     if (uf) params.append('uf', uf);
     if (ano !== undefined && ano !== '') params.append('ano', String(ano));
 
-    const response = await api.get(`/prestadores-especializados-seguimento-turistico/ranking-municipio?${params.toString()}`);
+    const response = await api.get(
+      `/prestadores-especializados-seguimento-turistico/ranking-municipio?${params.toString()}`
+    );
     return response.data;
   }
 
   static async CompararAnos(anos: (string | number)[]): Promise<any> {
     const anosParam = anos.join(',');
-    const response = await api.get(`/prestadores-especializados-seguimento-turistico/comparar-anos?anos=${anosParam}`);
+    const response = await api.get(
+      `/prestadores-especializados-seguimento-turistico/comparar-anos?anos=${anosParam}`
+    );
     return response.data;
   }
 
@@ -39,7 +48,9 @@ class PrestadoresEspecializadosTurismoSeguimentoService {
     if (uf) params.append('uf', uf);
     if (ano !== undefined && ano !== '') params.append('ano', String(ano));
 
-    const response = await api.get(`/prestadores-especializados-seguimento-turistico/ranking-uf?${params.toString()}`);
+    const response = await api.get(
+      `/prestadores-especializados-seguimento-turistico/ranking-uf?${params.toString()}`
+    );
     return response.data;
   }
 
@@ -60,7 +71,9 @@ class PrestadoresEspecializadosTurismoSeguimentoService {
   }
 
   static async TodosAnosUF({ uf }: { uf: string }): Promise<any> {
-    const response = await api.get(`/prestadores-especializados-seguimento-turistico/evolucao-anual-uf?uf=${uf}`);
+    const response = await api.get(
+      `/prestadores-especializados-seguimento-turistico/evolucao-anual-uf?uf=${uf}`
+    );
     return response.data;
   }
 
@@ -70,6 +83,18 @@ class PrestadoresEspecializadosTurismoSeguimentoService {
 
     const response = await api.get(
       `/prestadores-especializados-seguimento-turistico/acumulado-anual-municipio?${params.toString()}`
+    );
+    return response.data;
+  }
+
+  static async TotaisRmsPorCidade({
+    segmentos,
+  }: TotaisRmsPorCidadeParams = {}): Promise<TotaisRmsPorCidadeResponse> {
+    const params = new URLSearchParams();
+    if (segmentos && segmentos.length > 0) params.append('segmentos', segmentos.join(','));
+
+    const response = await api.get<TotaisRmsPorCidadeResponse>(
+      `/prestadores-especializados-seguimento-turistico/totais-rms-por-cidade?${params.toString()}`
     );
     return response.data;
   }

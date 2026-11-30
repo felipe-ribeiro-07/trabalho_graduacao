@@ -1,3 +1,4 @@
+import type { TotaisRmsPorCidadeParams, TotaisRmsPorCidadeResponse } from '../types/rmsr.ts';
 import { api } from './api.ts';
 
 interface RankingMunicipioParams {
@@ -24,7 +25,9 @@ class TransportadoraTuristicaService {
     if (uf) params.append('uf', uf);
     if (ano !== undefined && ano !== '') params.append('ano', String(ano));
 
-    const response = await api.get(`/transportadora-turisticas/ranking-municipio?${params.toString()}`);
+    const response = await api.get(
+      `/transportadora-turisticas/ranking-municipio?${params.toString()}`
+    );
     return response.data;
   }
 
@@ -70,6 +73,18 @@ class TransportadoraTuristicaService {
 
     const response = await api.get(
       `/transportadora-turisticas/acumulado-anual-municipio?${params.toString()}`
+    );
+    return response.data;
+  }
+
+  static async TotaisRmsPorCidade({
+    segmentos,
+  }: TotaisRmsPorCidadeParams = {}): Promise<TotaisRmsPorCidadeResponse> {
+    const params = new URLSearchParams();
+    if (segmentos && segmentos.length > 0) params.append('segmentos', segmentos.join(','));
+
+    const response = await api.get<TotaisRmsPorCidadeResponse>(
+      `/transportadora-turistica/totais-rms-por-cidade?${params.toString()}`
     );
     return response.data;
   }

@@ -1,3 +1,4 @@
+import type { TotaisRmsPorCidadeParams, TotaisRmsPorCidadeResponse } from '../types/rmsr.ts';
 import { api } from './api.ts';
 
 interface RankingMunicipioParams {
@@ -53,9 +54,7 @@ class LocadoraDeVeiculosServices {
     const params = new URLSearchParams();
     if (uf) params.append('uf', uf);
     if (anos && anos.length > 0) params.append('anos', anos.join(','));
-    const response = await api.get(
-      `/locadora-de-veiculos/ultimos-cinco-anos?${params.toString()}`
-    );
+    const response = await api.get(`/locadora-de-veiculos/ultimos-cinco-anos?${params.toString()}`);
     return response.data;
   }
 
@@ -70,6 +69,18 @@ class LocadoraDeVeiculosServices {
 
     const response = await api.get(
       `/locadora-de-veiculos/acumulado-anual-municipio?${params.toString()}`
+    );
+    return response.data;
+  }
+
+  static async TotaisRmsPorCidade({
+    segmentos,
+  }: TotaisRmsPorCidadeParams = {}): Promise<TotaisRmsPorCidadeResponse> {
+    const params = new URLSearchParams();
+    if (segmentos && segmentos.length > 0) params.append('segmentos', segmentos.join(','));
+
+    const response = await api.get<TotaisRmsPorCidadeResponse>(
+      `/locadora-de-veiculos/totais-rms-por-cidade?${params.toString()}`
     );
     return response.data;
   }

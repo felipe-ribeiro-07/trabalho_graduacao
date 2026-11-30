@@ -18,6 +18,7 @@ import { useDadosUF } from '../../hooks/useDadosUF.ts';
 import { useComparativoEstados } from '../../hooks/useComparativoUF.ts';
 import { useBuscaMunicipios } from '../../hooks/useBuscaMunicipios.ts';
 import type { ServicoPainel } from '../../types/servicoPainel.ts';
+import type { ServicoTotaisRms } from '../../types/rmsr.ts';
 
 // Code-splitting: blocos abaixo da dobra só são baixados quando necessários.
 const GraficoComparativoEstados = lazy(() =>
@@ -28,6 +29,7 @@ const GraficoComparativoEstados = lazy(() =>
 const ListaCategorias = lazy(() =>
   import('../listRodaPe/index.tsx').then((m) => ({ default: m.ListaCategorias }))
 );
+const SecaoRms = lazy(() => import('./PainelRMSR.tsx').then((m) => ({ default: m.SecaoRms })));
 
 const ANO_ATUAL = new Date().getFullYear();
 const FOCO =
@@ -40,6 +42,11 @@ export interface TextosPainel {
   plural: string;
   /** Prefixo único do cache em localStorage, ex.: "agencias". */
   prefixoCache: string;
+  /**
+   * Nome do segmento exatamente como na whitelist SEGMENTOS do backend
+   * (ex.: "Agência de Turismo"). Habilita o bloco da Região Metropolitana de Sorocaba.
+   */
+  segmentoCadastur?: string;
 }
 
 interface Props {
@@ -48,9 +55,11 @@ interface Props {
   textos: TextosPainel;
   /** Ano do ranking por UF. Padrão: ano atual. Use quando os dados terminam em um ano anterior. */
   anoRanking?: number;
+  /** Objeto ESTÁVEL (nível do módulo). Se omitido, o bloco da RMS não aparece. */
+  servicoRms?: ServicoTotaisRms;
 }
 
-export function PainelTurismo({ servico, textos, anoRanking = ANO_ATUAL }: Props) {
+export function PainelTurismo({ servico, textos, anoRanking = ANO_ATUAL, servicoRms }: Props) {
   const ids = { comparativo: useId(), municipio: useId(), erroMunicipio: useId() };
 
   const painel = usePainelGeral(servico, anoRanking, textos.prefixoCache);
@@ -289,6 +298,23 @@ export function PainelTurismo({ servico, textos, anoRanking = ANO_ATUAL }: Props
           </div>
         </div>
       </section>
+
+      {/* Região Metropolitana de Sorocaba: evolução por cidade, filtrada pelo segmento da página */}
+      {servicoRms && textos.segmentoCadastur && (
+        <Suspense
+          fallback={
+            <div className="mt-8">
+              <Esqueleto />
+            </div>
+          }>
+          <SecaoRms
+            key={textos.segmentoCadastur}
+            servico={servicoRms}
+            segmento={textos.segmentoCadastur}
+            rotuloPlural={textos.plural}
+          />
+        </Suspense>
+      )}
     </main>
   );
 }

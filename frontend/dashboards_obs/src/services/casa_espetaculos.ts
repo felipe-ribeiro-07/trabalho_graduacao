@@ -1,3 +1,4 @@
+import type { TotaisRmsPorCidadeParams, TotaisRmsPorCidadeResponse } from '../types/rmsr.ts';
 import { api } from './api.ts';
 
 interface RankingMunicipioParams {
@@ -73,6 +74,18 @@ class CasaDeEspetaculosService {
     );
     return response.data;
   }
+
+    static async TotaisRmsPorCidade({
+      segmentos,
+    }: TotaisRmsPorCidadeParams = {}): Promise<TotaisRmsPorCidadeResponse> {
+      const params = new URLSearchParams();
+      if (segmentos && segmentos.length > 0) params.append('segmentos', segmentos.join(','));
+  
+      const response = await api.get<TotaisRmsPorCidadeResponse>(
+        `/casa-de-espetaculos/totais-rms-por-cidade?${params.toString()}`
+      );
+      return response.data;
+    }
 }
 
 export default CasaDeEspetaculosService;

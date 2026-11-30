@@ -1,3 +1,5 @@
+import type { TotaisRmsPorCidadeParams, TotaisRmsPorCidadeResponse } from '../types/rmsr.ts';
+import type { TotaisRmsPorSegmentoResponse } from '../types/rmsr_seguimento.ts';
 import { api } from './api.ts';
 
 interface RankingMunicipioParams {
@@ -70,6 +72,25 @@ class AcampamentosTuristicosServices {
 
     const response = await api.get(
       `/acampamento-turistico/acumulado-anual-municipio?${params.toString()}`
+    );
+    return response.data;
+  }
+
+  static async TotaisRmsPorCidade({
+    segmentos,
+  }: TotaisRmsPorCidadeParams = {}): Promise<TotaisRmsPorCidadeResponse> {
+    const params = new URLSearchParams();
+    if (segmentos && segmentos.length > 0) params.append('segmentos', segmentos.join(','));
+
+    const response = await api.get<TotaisRmsPorCidadeResponse>(
+      `/acampamento-turistico/totais-rms-por-cidade?${params.toString()}`
+    );
+    return response.data;
+  }
+
+  static async TotaisRmsPorSegmento(): Promise<TotaisRmsPorSegmentoResponse> {
+    const response = await api.get<TotaisRmsPorSegmentoResponse>(
+      '/acampamento-turistico/totais-rms-por-seguimento'
     );
     return response.data;
   }

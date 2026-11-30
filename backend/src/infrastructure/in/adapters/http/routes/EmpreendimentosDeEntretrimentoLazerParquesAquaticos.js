@@ -12,9 +12,14 @@ const { CompararAnosUseCase } = require('../../../../../application/use-cases/Co
 const { UltimosCincoAnosUseCase } = require('../../../../../application/use-cases/CompararAnosPorUFUseCase');
 const { EvolucaoAnualPorUfUseCase } = require('../../../../../application/use-cases/EvolucaoAnualUFUseCase');
 const { AcumuladoMuncipalUseCase } = require('../../../../../application/use-cases/AcumuladoMunicipalUSeCase');
+const { BuscarTotaisRmsPorCidadeUseCase } = require('../../../../../application/use-cases/RMSR');
+const TotaisPorSegmentoRepository = require('../../../../out/database/sequelize/repositories/TotaisPorSeguimentoRepositoryImpl');
+
 const { DashboardController } = require('../controllers/DashboardController');
 
 const repositoryConsolidado = new EmpreendimentoDeEntreterimentoLazerParquesAquaticosConsolidadoRepositoryImp();
+const repositoryTotais = new TotaisPorSegmentoRepository()
+
 const dashboardController = new DashboardController({
   evolucaoAnual: new EvolucaoAnualUseCase(repositoryConsolidado),
   rankingUF: new RankingPorUFUseCase(repositoryConsolidado),
@@ -23,6 +28,8 @@ const dashboardController = new DashboardController({
   ultimosCincoAnos: new UltimosCincoAnosUseCase(repositoryConsolidado),
   evolucaoAnualPorUf: new EvolucaoAnualPorUfUseCase(repositoryConsolidado),
   acumuladoMuncipal: new AcumuladoMuncipalUseCase(repositoryConsolidado),
+  totaisRmsPorCidade: new BuscarTotaisRmsPorCidadeUseCase(repositoryTotais),
+
 });
 
 router.get('/evolucao-anual', (req, res) => dashboardController.handleEvolucaoAnual(req, res));
@@ -32,5 +39,7 @@ router.get('/comparar-anos', (req, res) => dashboardController.handleCompararAno
 router.get('/ultimos-cinco-anos', (req, res) => dashboardController.handleUltimosCincoAnos(req, res));
 router.get('/evolucao-anual-uf', (req, res) => dashboardController.handleEvolucaoAnualPorUf(req, res));
 router.get('/acumulado-anual-municipio', (req, res) => dashboardController.handleAcumuladoMuncipal(req, res));
+router.get('/totais-rms-por-cidade', (req, res) => dashboardController.handleTotaisRmsPorCidade(req, res));
+
 
 module.exports = router;

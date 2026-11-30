@@ -4,8 +4,8 @@ import { Menu, X, ChevronDown } from 'lucide-react';
 export interface NavItem {
   label: string;
   href: string;
+  isCta?: boolean; // novo
 }
-
 interface HeaderProps {
   title?: string;
   currentPath?: string;

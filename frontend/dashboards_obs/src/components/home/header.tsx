@@ -3,6 +3,9 @@ import logo from '../../assets/logo_obsthun.svg';
 import { CardSobreCadastur } from './cardCadastur';
 import { CardSegmentos } from './cardSeguimentos';
 import { CardSimei } from './cardSimei';
+import GraficoCorridaRms from '../GraficoCorridaRSMR/index';
+import ComparativoRmsrSp from '../comparativoRMSRaSP';
+import AcampamentosTuristicosServices from "../../services/acampamentos_turisticos"
 
 export function HeaderHome() {
   return (
@@ -26,18 +29,28 @@ export function HeaderHome() {
       </div>
       <div className="w-2/2  mt-4 py-3 color">
         <h1 className="plus-jakarta-sans text-4xl my-5 mx-6 text-white">
-          Evolução historica da CADASTUR
+          CADASTUR na Região Metropolitana de Sorocaba
         </h1>
         <div className="mx-6">
-          <GraficoCorrida></GraficoCorrida>
+          <GraficoCorridaRms />
         </div>
       </div>
+      <ComparativoRmsrSp servico={AcampamentosTuristicosServices} />
       <div className="flex items-stretch ">
         <div className="w-3/4">
           <CardSegmentos />
         </div>
         <div className="w-1/4">
           <CardSimei />
+        </div>
+      </div>
+
+      <div className="w-2/2  mt-4 py-3 color">
+        <h1 className="plus-jakarta-sans text-4xl my-5 mx-6 text-white">
+          Evolução historica da CADASTUR
+        </h1>
+        <div className="mx-6">
+          <GraficoCorrida></GraficoCorrida>
         </div>
       </div>
     </div>
