@@ -3,7 +3,7 @@ import {
   IAcampamentosTuristicosRepository,
   TotalPorAno,
   FiltrosUltimosCincoAnos,
-} from '../../ports/IAcampamentosTuristicosRepository';
+} from '../ports/IAcampamentosTuristicosRepository';
 
 export class UltimosCincoAnosUseCase {
   constructor(private repository: IAcampamentosTuristicosRepository) {}

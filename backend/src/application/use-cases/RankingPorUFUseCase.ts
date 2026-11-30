@@ -1,5 +1,8 @@
 // src/application/use-cases/AcampamentosTuristicos/RankingPorUFUseCase.ts
-import { IAcampamentosTuristicosRepository, TotalPorUF } from '../../ports/IAcampamentosTuristicosRepository';
+import {
+  IAcampamentosTuristicosRepository,
+  TotalPorUF,
+} from '../ports/IAcampamentosTuristicosRepository';
 
 export class RankingPorUFUseCase {
   constructor(private repository: IAcampamentosTuristicosRepository) {}

@@ -2,7 +2,7 @@
 import {
   IAcampamentosTuristicosRepository,
   TotalPorAno,
-} from '../../ports/IAcampamentosTuristicosRepository';
+} from '../ports/IAcampamentosTuristicosRepository';
 
 export interface EvolucaoAnualFiltros {
   uf?: string;
@@ -14,13 +14,15 @@ export class EvolucaoAnualPorUfUseCase {
   async execute(filtros: EvolucaoAnualFiltros = {}): Promise<TotalPorAno[]> {
     const { uf } = filtros;
 
-    const resultado: TotalPorAno[] = (await this.repository.evolucaoAnualUF({ uf })) as TotalPorAno[];
+    const resultado: TotalPorAno[] = (await this.repository.evolucaoAnualUF({
+      uf,
+    })) as TotalPorAno[];
 
     return resultado
-      .map((item) => ({ 
-        ano: Number(item.ano), 
-        total: Number(item.total) 
+      .map((item) => ({
+        ano: Number(item.ano),
+        total: Number(item.total),
       }))
-      .sort((a, b) => a.ano - b.ano); 
+      .sort((a, b) => a.ano - b.ano);
   }
 }

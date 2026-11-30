@@ -1,5 +1,8 @@
 // src/application/use-cases/AcampamentosTuristicos/EvolucaoAnualUseCase.ts
-import { IAcampamentosTuristicosRepository, TotalPorAno } from '../../ports/IAcampamentosTuristicosRepository';
+import {
+  IAcampamentosTuristicosRepository,
+  TotalPorAno,
+} from '../ports/IAcampamentosTuristicosRepository';
 
 export class EvolucaoAnualUseCase {
   constructor(private repository: IAcampamentosTuristicosRepository) {}

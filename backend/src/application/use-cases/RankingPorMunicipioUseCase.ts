@@ -1,5 +1,8 @@
 // src/application/use-cases/AcampamentosTuristicos/RankingPorMunicipioUseCase.ts
-import { IAcampamentosTuristicosRepository, TotalPorMunicipio } from '../../ports/IAcampamentosTuristicosRepository';
+import {
+  IAcampamentosTuristicosRepository,
+  TotalPorMunicipio,
+} from '../ports/IAcampamentosTuristicosRepository';
 
 interface RankingPorMunicipioInput {
   uf?: string;
