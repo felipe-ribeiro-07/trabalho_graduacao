@@ -21,10 +21,11 @@ ENV NODE_ENV=production
 
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
-COPY package.json ./
+COPY --from=build /app/src ./src
+COPY package.json server.js app.js ./
 
 # Roda como usuário sem privilégios
 USER node
 
 EXPOSE 3000
-CMD ["node", "dist/server.js"]
+CMD ["node", "server.js"]
