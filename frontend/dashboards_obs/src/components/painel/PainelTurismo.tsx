@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useId, useMemo, useState, type FormEvent } from 'react';
+import { Download } from 'lucide-react';
 import { GraficoBarrasEvolucao } from '../barChart/index.tsx';
 import { GraficoEvolucaoAnual } from '../lineChart/index.tsx';
 import { StateSelect } from '../select/index.tsx';
@@ -19,6 +20,9 @@ import { useComparativoEstados } from '../../hooks/useComparativoUF.ts';
 import { useBuscaMunicipios } from '../../hooks/useBuscaMunicipios.ts';
 import type { ServicoPainel } from '../../types/servicoPainel.ts';
 import type { ServicoTotaisRms } from '../../types/rmsr.ts';
+import { CATALOGO_SEGMENTOS } from '../../constants/catalogoSegmentos.ts';
+import { baixarArquivoTexto, coletarDadosSegmento } from '../../lib/coletarDadosSegmento.ts';
+import { gerarHtmlSegmento } from '../../lib/exportadorSegmentoHtml.ts';
 
 // Code-splitting: blocos abaixo da dobra só são baixados quando necessários.
 const GraficoComparativoEstados = lazy(() =>
@@ -71,6 +75,93 @@ export function PainelTurismo({ servico, textos, anoRanking = ANO_ATUAL, servico
   const comparativo = useComparativoEstados(servico, estado1, estado2);
 
   const busca = useBuscaMunicipios(servico);
+  const [exportando, setExportando] = useState<'html' | 'json' | null>(null);
+  const [erroExportacao, setErroExportacao] = useState<string | null>(null);
+
+  const slugSegmento = useMemo(
+    () =>
+      CATALOGO_SEGMENTOS.find((s) => s.prefixoCache === textos.prefixoCache)?.slug ??
+      textos.prefixoCache,
+    [textos.prefixoCache]
+  );
+
+  const exportarSegmento = useCallback(
+    async (formato: 'html' | 'json') => {
+      if (exportando || painel.carregando) return;
+      setExportando(formato);
+      setErroExportacao(null);
+
+      try {
+        const dados = await coletarDadosSegmento({
+          servico,
+          servicoRms,
+          slug: slugSegmento,
+          titulo: textos.titulo,
+          plural: textos.plural,
+          segmentoCadastur: textos.segmentoCadastur,
+          anoRanking,
+          ufAtiva,
+          evolucao: painel.evolucao,
+          rankingCompleto: painel.rankingCompleto,
+          rankingEstados: painel.rankingEstados,
+          cidadesAtivas: dadosUF.cidades,
+          ultimosCincoAnosAtivos: dadosUF.ultimosCincoAnos,
+          estado1,
+          estado2,
+          dadosE1: comparativo.dadosE1,
+          dadosE2: comparativo.dadosE2,
+          buscaMunicipio:
+            busca.resultado && busca.resultado.dados1.length > 0 ?
+              {
+                nome1: busca.resultado.nome1,
+                nome2: busca.resultado.nome2 || undefined,
+                dados1: busca.resultado.dados1,
+                dados2:
+                  busca.resultado.dados2.length > 0 ? busca.resultado.dados2 : undefined,
+              }
+            : null,
+        });
+
+        if (formato === 'json') {
+          baixarArquivoTexto(
+            `${slugSegmento}.json`,
+            JSON.stringify(dados, null, 2),
+            'application/json;charset=utf-8'
+          );
+        } else {
+          const html = gerarHtmlSegmento(dados);
+          baixarArquivoTexto(`${slugSegmento}.html`, html, 'text/html;charset=utf-8');
+        }
+      } catch (e) {
+        console.error('Erro ao exportar segmento:', e);
+        setErroExportacao('Não foi possível exportar o segmento. Tente novamente.');
+      } finally {
+        setExportando(null);
+      }
+    },
+    [
+      anoRanking,
+      busca.resultado,
+      comparativo.dadosE1,
+      comparativo.dadosE2,
+      dadosUF.cidades,
+      dadosUF.ultimosCincoAnos,
+      estado1,
+      estado2,
+      exportando,
+      painel.carregando,
+      painel.evolucao,
+      painel.rankingCompleto,
+      painel.rankingEstados,
+      servico,
+      servicoRms,
+      slugSegmento,
+      textos.plural,
+      textos.segmentoCadastur,
+      textos.titulo,
+      ufAtiva,
+    ]
+  );
 
   const selecionarUF = useCallback((uf: UF) => setUfAtiva(uf), []);
 
@@ -96,9 +187,35 @@ export function PainelTurismo({ servico, textos, anoRanking = ANO_ATUAL, servico
   return (
     <main className="p-4 sm:p-6" aria-busy={painel.carregando}>
       <header>
-        <h1 className="mb-4 text-2xl font-bold text-gray-900">{textos.titulo}</h1>
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <h1 className="text-2xl font-bold text-gray-900">{textos.titulo}</h1>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => void exportarSegmento('html')}
+              disabled={painel.carregando || exportando !== null}
+              className={`inline-flex items-center gap-2 rounded-lg bg-green-800 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-green-900 disabled:cursor-not-allowed disabled:opacity-60 ${FOCO}`}>
+              <Download className="h-4 w-4" aria-hidden="true" />
+              {exportando === 'html' ? 'Exportando HTML…' : 'Exportar HTML'}
+            </button>
+            <button
+              type="button"
+              onClick={() => void exportarSegmento('json')}
+              disabled={painel.carregando || exportando !== null}
+              className={`inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-sm font-semibold text-gray-800 shadow-sm transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60 ${FOCO}`}>
+              <Download className="h-4 w-4" aria-hidden="true" />
+              {exportando === 'json' ? 'Exportando JSON…' : 'Exportar JSON'}
+            </button>
+          </div>
+        </div>
         <hr className="border-green-950" />
       </header>
+
+      {erroExportacao && (
+        <div className="mt-4">
+          <AlertaErro mensagem={erroExportacao} />
+        </div>
+      )}
 
       {painel.erro && (
         <div className="mt-4">
